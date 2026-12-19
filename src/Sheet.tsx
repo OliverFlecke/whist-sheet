@@ -40,10 +40,8 @@ export function Sheet({ id }: { id: string }) {
 				<thead>
 					<tr>
 						<th scope="col">#</th>
-						<th scope="col">Bidder</th>
-						<th scope="col">Partner</th>
-						<th scope="col">Bid</th>
-						<th scope="col">Tricks</th>
+						<th scope="col">Players</th>
+						<th scope="col">Bid/tricks</th>
 						{SEATS.map((seat) => (
 							<th key={seat} scope="col">
 								{game.names[seat]}
@@ -56,12 +54,10 @@ export function Sheet({ id }: { id: string }) {
 						// biome-ignore lint/suspicious/noArrayIndexKey: rounds are append-only, never reordered
 						<tr key={i}>
 							<td>{i + 1}</td>
-							<td>{game.names[round.bidder]}</td>
-							<td>
-								{round.partner === null ? "–" : game.names[round.partner]}
+							<td>{players(game.names, round)}</td>
+							<td className="num">
+								{round.bid}/{round.tricks}
 							</td>
-							<td>{round.bid}</td>
-							<td className="num">{round.tricks}</td>
 							{SEATS.map((seat) => (
 								<td key={seat} className="num">
 									{scoreRound(round)[seat] || "–"}
@@ -72,7 +68,7 @@ export function Sheet({ id }: { id: string }) {
 				</tbody>
 				<tfoot>
 					<tr>
-						<th colSpan={5} scope="row">
+						<th colSpan={3} scope="row">
 							Total
 						</th>
 						{SEATS.map((seat) => (
@@ -172,4 +168,11 @@ function RoundForm({
 			<button type="submit">Add round</button>
 		</form>
 	);
+}
+
+// "Bidder" alone, or "Bidder & Partner" when there is a partner.
+function players(names: string[], { bidder, partner }: Round): string {
+	return partner === null
+		? names[bidder]
+		: `${names[bidder]} & ${names[partner]}`;
 }
