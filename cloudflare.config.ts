@@ -1,4 +1,4 @@
-import { bindings, defineConfig, defineWorker } from "cf/config";
+import { bindings, defineConfig, defineWorker, exports } from "cf/config";
 import * as entrypoint from "./src/worker/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
@@ -11,6 +11,9 @@ export default defineConfig({
 			htmlHandling: "none",
 			notFoundHandling: "none",
 			runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
+		},
+		exports: {
+			GameSheet: exports.durableObject({ storage: "sqlite" }),
 		},
 		env: {
 			ASSETS: bindings.assets(),

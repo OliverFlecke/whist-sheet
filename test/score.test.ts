@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { scoreRound } from "../src/score.js";
+import { parseNames, parseRound, scoreRound } from "../src/score.js";
 
 it("pays the bidding side base plus overtricks when the bid is made", () => {
 	// Bid 8 with a partner: base 4, plus 2 overtricks. Seats 1 and 3 score nothing.
@@ -50,4 +50,17 @@ it("applies the half and strong modifiers to the points", () => {
 	expect(scoreRound({ bidder: 0, partner: 1, bid: "8S", tricks: 8 })).toEqual([
 		8, 8, 0, 0,
 	]);
+});
+
+it("accepts a valid round and rejects bad seats, bids and tricks", () => {
+	const ok = { bidder: 0, partner: 2, bid: "8S", tricks: 13 };
+	expect(parseRound(ok)).toEqual(ok);
+	expect(parseRound({ ...ok, partner: 0 })).toBeNull(); // partner is the bidder
+	expect(parseRound({ ...ok, bidder: 4 })).toBeNull();
+	expect(parseRound({ ...ok, bid: "half 8" })).toBeNull(); // old-style name
+	expect(parseRound({ ...ok, tricks: 14 })).toBeNull();
+	expect(parseRound({ ...ok, tricks: 1.5 })).toBeNull();
+	expect(parseNames(["A", " B ", "C", "D"])).toEqual(["A", "B", "C", "D"]);
+	expect(parseNames(["A", "", "C", "D"])).toBeNull();
+	expect(parseNames(["A", "B", "C"])).toBeNull();
 });

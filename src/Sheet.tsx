@@ -2,28 +2,58 @@
 
 import { type FormEvent, useEffect, useState } from "react";
 import { BIDS, type Game, type Round, scoreRound, TRICKS } from "./score.js";
-import { clearGame, loadGame, saveGame } from "./storage.js";
 
 const SEATS = [0, 1, 2, 3];
 
-export function Sheet() {
-	// undefined until the browser has read localStorage, so the server render stays empty.
+// Shows one game. The Durable Object pushes every change over a WebSocket, so all clients stay in sync.
+export function Sheet({ id }: { id: string }) {
+	// undefined while loading; null when the game does not exist.
 	const [game, setGame] = useState<Game | null | undefined>(undefined);
-	useEffect(() => setGame(loadGame()), []);
 
-	function store(next: Game | null) {
-		if (next) saveGame(next);
-		else clearGame();
-		setGame(next);
+	useEffect(() => {
+		let ws: WebSocket | undefined;
+		let retry: ReturnType<typeof setTimeout> | undefined;
+		let delay = 500;
+		let closed = false;
+		const connect = () => {
+			const scheme = location.protocol === "https:" ? "wss" : "ws";
+			ws = new WebSocket(`${scheme}://${location.host}/api/games/${id}/ws`);
+			ws.onopen = () => {
+				delay = 500;
+			};
+			ws.onmessage = (e) => setGame(JSON.parse(e.data) as Game | null);
+			ws.onclose = () => {
+				if (closed) return;
+				retry = setTimeout(connect, delay);
+				delay = Math.min(delay * 2, 10_000);
+			};
+		};
+		connect();
+		return () => {
+			closed = true;
+			clearTimeout(retry);
+			ws?.close();
+		};
+	}, [id]);
+
+	async function addRound(round: Round) {
+		const res = await fetch(`/api/games/${id}/rounds`, {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify(round),
+		});
+		if (res.ok) setGame((await res.json()) as Game);
+		else alert("Could not save the round.");
 	}
 
 	if (game === undefined) return null;
 	if (game === null)
-		return <NameForm onStart={(names) => store({ names, rounds: [] })} />;
-
-	function newGame() {
-		if (confirm("Clear this game and start over?")) store(null);
-	}
+		return (
+			<main className="sheet">
+				<h1>Game not found</h1>
+				<a href="/">Start a new game</a>
+			</main>
+		);
 
 	const totals = SEATS.map((seat) =>
 		game.rounds.reduce((sum, round) => sum + scoreRound(round)[seat], 0),
@@ -33,9 +63,7 @@ export function Sheet() {
 		<main className="sheet">
 			<header>
 				<h1>Whist sheet</h1>
-				<button type="button" onClick={newGame}>
-					New game
-				</button>
+				<a href="/">New game</a>
 			</header>
 			<table>
 				<thead>
@@ -76,10 +104,7 @@ export function Sheet() {
 					</tr>
 				</tfoot>
 			</table>
-			<RoundForm
-				names={game.names}
-				onAdd={(round) => store({ ...game, rounds: [...game.rounds, round] })}
-			/>
+			<RoundForm names={game.names} onAdd={addRound} />
 		</main>
 	);
 }
@@ -91,31 +116,6 @@ function contract(
 	const who =
 		partner === null ? names[bidder] : `${names[bidder]} & ${names[partner]}`;
 	return `${who}: bid ${bid}, took ${tricks}`;
-}
-
-function NameForm({ onStart }: { onStart: (names: string[]) => void }) {
-	function submit(e: FormEvent<HTMLFormElement>) {
-		e.preventDefault();
-		const names = new FormData(e.currentTarget)
-			.getAll("name")
-			.map((n) => String(n).trim());
-		if (names.every(Boolean)) onStart(names);
-	}
-
-	return (
-		<main className="sheet">
-			<h1>New whist game</h1>
-			<form onSubmit={submit} className="stack">
-				{SEATS.map((seat) => (
-					<label key={seat}>
-						Player {seat + 1}
-						<input name="name" required maxLength={20} />
-					</label>
-				))}
-				<button type="submit">Start</button>
-			</form>
-		</main>
-	);
 }
 
 function RoundForm({

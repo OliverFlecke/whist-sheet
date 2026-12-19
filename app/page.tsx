@@ -1,5 +1,5 @@
-import { Sheet } from "../src/Sheet.js";
+import { Home } from "../src/Home.js";
 
-export default function Home() {
-	return <Sheet />;
+export default function Page() {
+	return <Home />;
 }
