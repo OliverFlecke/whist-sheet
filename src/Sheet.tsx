@@ -52,7 +52,7 @@ export function Sheet({ id }: { id: string }) {
 					</tr>
 					<tr>
 						<th scope="col">#</th>
-						<th scope="col">Bid/tricks</th>
+						<th scope="col">Bid</th>
 						{SEATS.map((seat) => (
 							<th key={seat} scope="col">
 								{game.names[seat]}
