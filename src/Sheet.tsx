@@ -1,40 +1,14 @@
 "use client";
 
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { BIDS, type Game, type Round, scoreRound, TRICKS } from "./score.js";
+import { NotFound, useGame } from "./useGame.js";
 
 const SEATS = [0, 1, 2, 3];
 
-// Shows one game. The Durable Object pushes every change over a WebSocket, so all clients stay in sync.
+// One game: the score table, and the form to add a round. Live over the game's WebSocket.
 export function Sheet({ id }: { id: string }) {
-	// undefined while loading; null when the game does not exist.
-	const [game, setGame] = useState<Game | null | undefined>(undefined);
-
-	useEffect(() => {
-		let ws: WebSocket | undefined;
-		let retry: ReturnType<typeof setTimeout> | undefined;
-		let delay = 500;
-		let closed = false;
-		const connect = () => {
-			const scheme = location.protocol === "https:" ? "wss" : "ws";
-			ws = new WebSocket(`${scheme}://${location.host}/api/games/${id}/ws`);
-			ws.onopen = () => {
-				delay = 500;
-			};
-			ws.onmessage = (e) => setGame(JSON.parse(e.data) as Game | null);
-			ws.onclose = () => {
-				if (closed) return;
-				retry = setTimeout(connect, delay);
-				delay = Math.min(delay * 2, 10_000);
-			};
-		};
-		connect();
-		return () => {
-			closed = true;
-			clearTimeout(retry);
-			ws?.close();
-		};
-	}, [id]);
+	const [game, setGame] = useGame(id);
 
 	async function addRound(round: Round) {
 		const res = await fetch(`/api/games/${id}/rounds`, {
@@ -47,13 +21,7 @@ export function Sheet({ id }: { id: string }) {
 	}
 
 	if (game === undefined) return null;
-	if (game === null)
-		return (
-			<main className="sheet">
-				<h1>Game not found</h1>
-				<a href="/">Start a new game</a>
-			</main>
-		);
+	if (game === null) return <NotFound />;
 
 	const totals = SEATS.map((seat) =>
 		game.rounds.reduce((sum, round) => sum + scoreRound(round)[seat], 0),
@@ -63,7 +31,9 @@ export function Sheet({ id }: { id: string }) {
 		<main className="sheet">
 			<header>
 				<h1>Whist sheet</h1>
-				<a href="/">New game</a>
+				<nav>
+					<a href="/scorecard">Scorecard</a> · <a href="/">New game</a>
+				</nav>
 			</header>
 			<table>
 				<thead>

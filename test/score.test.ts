@@ -41,15 +41,18 @@ it("scores sol as a 9 bid and nol as an 11 bid", () => {
 	);
 });
 
-it("applies the half and strong modifiers to the points", () => {
-	// Half 7 made by seats 0 and 1: base 2, halved to 1 each.
+it("scores half and strong bids the same as the plain level", () => {
+	// Half 7 made by seats 0 and 1: base 2 each, same as a plain 7.
 	expect(scoreRound({ bidder: 0, partner: 1, bid: "7H", tricks: 7 })).toEqual([
-		1, 1, 0, 0,
+		2, 2, 0, 0,
 	]);
-	// Strong 8 made by seats 0 and 1: base 4, doubled to 8 each.
+	// Strong 8 made by seats 0 and 1: base 4 each, same as a plain 8.
 	expect(scoreRound({ bidder: 0, partner: 1, bid: "8S", tricks: 8 })).toEqual([
-		8, 8, 0, 0,
+		4, 4, 0, 0,
 	]);
+	expect(scoreRound({ bidder: 0, partner: 1, bid: "7S", tricks: 6 })).toEqual(
+		scoreRound({ bidder: 0, partner: 1, bid: "7", tricks: 6 }),
+	);
 });
 
 it("accepts a valid round and rejects bad seats, bids and tricks", () => {

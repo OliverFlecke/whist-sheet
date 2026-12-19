@@ -23,30 +23,26 @@ export type Round = {
 
 export type Game = { names: string[]; rounds: Round[] };
 
-// ASSUMED values, not confirmed by the family rules: H (half) halves the points, S (strong) doubles them.
-const MODIFIER_FACTOR: Record<string, number> = { "": 1, H: 0.5, S: 2 };
 // Playing alone triples the points for the round.
 const SOLO_FACTOR = 3;
 
-// The tricks a bid needs, and the points multiplier its suffix carries.
-export function parseBid(bid: string): { tricks: number; factor: number } {
-	if (bid === "sol") return { tricks: 9, factor: 1 };
-	if (bid === "nol") return { tricks: 11, factor: 1 };
-	const [, level = "", modifier = ""] = /^(\d+)([HS]?)$/.exec(bid) ?? [];
+// The tricks a bid needs. H and S bids need the same tricks and score the same as the plain level.
+export function bidTricks(bid: string): number {
+	if (bid === "sol") return 9;
+	if (bid === "nol") return 11;
+	const level = /^(\d+)[HS]?$/.exec(bid)?.[1];
 	if (!level) throw new Error(`unknown bid: ${bid}`);
-	return { tricks: Number(level), factor: MODIFIER_FACTOR[modifier] };
+	return Number(level);
 }
 
 // Points for each seat in one round. Seats on the losing side get 0.
 export function scoreRound({ bidder, partner, bid, tricks }: Round): number[] {
 	const bidding = partner === null ? [bidder] : [bidder, partner];
-	const contract = parseBid(bid);
-	const made = tricks >= contract.tricks;
-	const base = (contract.tricks - 6) * 2;
-	const raw = made
-		? base + tricks - contract.tricks
-		: base + contract.tricks - tricks;
-	const points = raw * contract.factor * (partner === null ? SOLO_FACTOR : 1);
+	const target = bidTricks(bid);
+	const made = tricks >= target;
+	const base = (target - 6) * 2;
+	const raw = made ? base + tricks - target : base + target - tricks;
+	const points = raw * (partner === null ? SOLO_FACTOR : 1);
 	const winners = made
 		? bidding
 		: [0, 1, 2, 3].filter((s) => !bidding.includes(s));
