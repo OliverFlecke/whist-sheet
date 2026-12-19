@@ -69,3 +69,20 @@ button {
 	justify-self: start;
 	padding: 0.4rem 1rem;
 }
+
+/* Round entry: a 2 by 2 grid of inputs, with the button below spanning the full width on small screens. */
+form.round {
+	grid-template-columns: 1fr 1fr;
+	max-width: 40rem;
+}
+
+form.round h2,
+form.round button {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 40rem) {
+	form.round button {
+		justify-self: stretch;
+	}
+}
