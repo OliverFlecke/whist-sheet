@@ -40,7 +40,10 @@ export function Sheet({ id }: { id: string }) {
 				<thead>
 					<tr>
 						<th scope="col">#</th>
+						<th scope="col">Bidder</th>
+						<th scope="col">Partner</th>
 						<th scope="col">Bid</th>
+						<th scope="col">Tricks</th>
 						{SEATS.map((seat) => (
 							<th key={seat} scope="col">
 								{game.names[seat]}
@@ -53,7 +56,12 @@ export function Sheet({ id }: { id: string }) {
 						// biome-ignore lint/suspicious/noArrayIndexKey: rounds are append-only, never reordered
 						<tr key={i}>
 							<td>{i + 1}</td>
-							<td>{contract(game.names, round)}</td>
+							<td>{game.names[round.bidder]}</td>
+							<td>
+								{round.partner === null ? "–" : game.names[round.partner]}
+							</td>
+							<td>{round.bid}</td>
+							<td className="num">{round.tricks}</td>
 							{SEATS.map((seat) => (
 								<td key={seat} className="num">
 									{scoreRound(round)[seat] || "–"}
@@ -64,7 +72,7 @@ export function Sheet({ id }: { id: string }) {
 				</tbody>
 				<tfoot>
 					<tr>
-						<th colSpan={2} scope="row">
+						<th colSpan={5} scope="row">
 							Total
 						</th>
 						{SEATS.map((seat) => (
@@ -78,15 +86,6 @@ export function Sheet({ id }: { id: string }) {
 			<RoundForm names={game.names} onAdd={addRound} />
 		</main>
 	);
-}
-
-function contract(
-	names: string[],
-	{ bidder, partner, bid, tricks }: Round,
-): string {
-	const who =
-		partner === null ? names[bidder] : `${names[bidder]} & ${names[partner]}`;
-	return `${who}: bid ${bid}, took ${tricks}`;
 }
 
 function RoundForm({
