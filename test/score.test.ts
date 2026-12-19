@@ -1,58 +1,75 @@
 import { expect, it } from "vitest";
 import { parseNames, parseRound, scoreRound } from "../src/score.js";
 
-it("pays the bidding side base plus overtricks when the bid is made", () => {
-	// Bid 8 with a partner: base 4, plus 2 overtricks. Seats 1 and 3 score nothing.
+it("gives the bidding side points and the defenders the same amount back when made", () => {
+	// Bid 8 with a partner, takes 10: base 4, plus 2 overtricks = 6 each.
 	expect(scoreRound({ bidder: 0, partner: 2, bid: "8", tricks: 10 })).toEqual([
-		6, 0, 6, 0,
+		6, -6, 6, -6,
+	]);
+	// Bid 7 made exactly: base 2, so bidders +2 and defenders -2.
+	expect(scoreRound({ bidder: 0, partner: 2, bid: "7", tricks: 7 })).toEqual([
+		2, -2, 2, -2,
 	]);
 });
 
-it("pays the other players base plus undertricks when a bid fails", () => {
-	// Seats 1 and 3 bid 9 and take 7: base 6, plus 2 undertricks for seats 0 and 2.
+it("takes points from the bidding side and gives them to the defenders when failed", () => {
+	// Seats 1 and 3 bid 9 and take 7: base 6, plus 2 undertricks = 8 each.
 	expect(scoreRound({ bidder: 1, partner: 3, bid: "9", tricks: 7 })).toEqual([
-		8, 0, 8, 0,
+		8, -8, 8, -8,
 	]);
 });
 
-it("triples the points when the bidder plays alone", () => {
-	// Seat 1 bids 9 alone and takes 7: 8 points for each defender, tripled to 24.
-	expect(scoreRound({ bidder: 1, partner: null, bid: "9", tricks: 7 })).toEqual(
-		[24, 0, 24, 24],
-	);
-	// Seat 0 bids 13 alone and takes 13: base 14, tripled to 42 for the bidder only.
+it("triples the solo bidder's amount when playing alone", () => {
+	// Sol with 8 tricks (1 short): p = 6 + 1 = 7. Defenders +7 each, solo -21.
+	expect(
+		scoreRound({ bidder: 1, partner: null, bid: "sol", tricks: 8 }),
+	).toEqual([7, -21, 7, 7]);
+	// Seat 0 bids 13 alone and takes 13: base 14. Solo +42, defenders -14 each.
 	expect(
 		scoreRound({ bidder: 0, partner: null, bid: "13", tricks: 13 }),
-	).toEqual([42, 0, 0, 0]);
+	).toEqual([42, -14, -14, -14]);
 });
 
 it("scores sol as a 9 bid and nol as an 11 bid", () => {
 	// Sol needs 9: base 6, plus 1 overtrick.
 	expect(scoreRound({ bidder: 0, partner: 2, bid: "sol", tricks: 10 })).toEqual(
-		[7, 0, 7, 0],
+		[7, -7, 7, -7],
 	);
 	// Nol needs 11: made exactly, base 10.
 	expect(scoreRound({ bidder: 2, partner: 0, bid: "nol", tricks: 11 })).toEqual(
-		[10, 0, 10, 0],
+		[10, -10, 10, -10],
 	);
-	// Nol failed by one: defenders get base 10 plus 1.
+	// Nol failed by one: base 10 plus 1 = 11.
 	expect(scoreRound({ bidder: 2, partner: 0, bid: "nol", tricks: 10 })).toEqual(
-		[0, 11, 0, 11],
+		[-11, 11, -11, 11],
 	);
 });
 
 it("scores half and strong bids the same as the plain level", () => {
-	// Half 7 made by seats 0 and 1: base 2 each, same as a plain 7.
+	// Half 7 made by seats 0 and 1: base 2 each.
 	expect(scoreRound({ bidder: 0, partner: 1, bid: "7H", tricks: 7 })).toEqual([
-		2, 2, 0, 0,
+		2, 2, -2, -2,
 	]);
-	// Strong 8 made by seats 0 and 1: base 4 each, same as a plain 8.
+	// Strong 8 made by seats 0 and 1: base 4 each.
 	expect(scoreRound({ bidder: 0, partner: 1, bid: "8S", tricks: 8 })).toEqual([
-		4, 4, 0, 0,
+		4, 4, -4, -4,
 	]);
 	expect(scoreRound({ bidder: 0, partner: 1, bid: "7S", tricks: 6 })).toEqual(
 		scoreRound({ bidder: 0, partner: 1, bid: "7", tricks: 6 }),
 	);
+});
+
+it("sums to zero for every round", () => {
+	const rounds = [
+		{ bidder: 0, partner: 2, bid: "9", tricks: 4 },
+		{ bidder: 1, partner: null, bid: "sol", tricks: 8 },
+		{ bidder: 3, partner: null, bid: "12S", tricks: 13 },
+		{ bidder: 2, partner: 0, bid: "nol", tricks: 5 },
+	];
+	for (const round of rounds) {
+		const sum = scoreRound(round).reduce((a, b) => a + b, 0);
+		expect(sum).toBe(0);
+	}
 });
 
 it("accepts a valid round and rejects bad seats, bids and tricks", () => {

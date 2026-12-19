@@ -35,18 +35,20 @@ export function bidTricks(bid: string): number {
 	return Number(level);
 }
 
-// Points for each seat in one round. Seats on the losing side get 0.
+// Points for each seat in one round. The row always sums to zero: the winning side gains what the
+// losing side loses. A solo bidder's amount is SOLO_FACTOR times each defender's.
 export function scoreRound({ bidder, partner, bid, tricks }: Round): number[] {
 	const bidding = partner === null ? [bidder] : [bidder, partner];
 	const target = bidTricks(bid);
 	const made = tricks >= target;
 	const base = (target - 6) * 2;
-	const raw = made ? base + tricks - target : base + target - tricks;
-	const points = raw * (partner === null ? SOLO_FACTOR : 1);
-	const winners = made
-		? bidding
-		: [0, 1, 2, 3].filter((s) => !bidding.includes(s));
-	return [0, 1, 2, 3].map((seat) => (winners.includes(seat) ? points : 0));
+	const points = made ? base + tricks - target : base + target - tricks;
+	const sign = made ? 1 : -1; // the bidding side gains when made, and loses when failed
+	return [0, 1, 2, 3].map((seat) =>
+		bidding.includes(seat)
+			? sign * points * (partner === null ? SOLO_FACTOR : 1)
+			: -sign * points,
+	);
 }
 
 // Trust boundary: input from clients is checked here before it is stored.
