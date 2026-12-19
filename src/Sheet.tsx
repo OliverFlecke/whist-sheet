@@ -41,7 +41,7 @@ export function Sheet({ id }: { id: string }) {
 			<table>
 				<thead>
 					<tr className="total">
-						<th colSpan={3} scope="row">
+						<th colSpan={2} scope="row">
 							Total
 						</th>
 						{SEATS.map((seat) => (
@@ -52,7 +52,6 @@ export function Sheet({ id }: { id: string }) {
 					</tr>
 					<tr>
 						<th scope="col">#</th>
-						<th scope="col">Players</th>
 						<th scope="col">Bid/tricks</th>
 						{SEATS.map((seat) => (
 							<th key={seat} scope="col">
@@ -67,12 +66,11 @@ export function Sheet({ id }: { id: string }) {
 						// biome-ignore lint/suspicious/noArrayIndexKey: rounds are append-only, so the number is stable
 						<tr key={all.length - i}>
 							<td>{all.length - i}</td>
-							<td>{players(game.names, round)}</td>
 							<td className="num">
 								{round.bid}/{round.tricks}
 							</td>
 							{SEATS.map((seat) => (
-								<td key={seat} className="num">
+								<td key={seat} className={`num ${role(round, seat)}`}>
 									{scoreRound(round)[seat] || "–"}
 								</td>
 							))}
@@ -169,9 +167,8 @@ function RoundForm({
 	);
 }
 
-// "Bidder" alone, or "Bidder & Partner" when there is a partner.
-function players(names: string[], { bidder, partner }: Round): string {
-	return partner === null
-		? names[bidder]
-		: `${names[bidder]} & ${names[partner]}`;
+// Highlights the bidder and partner in a round's row.
+function role({ bidder, partner }: Round, seat: number): string {
+	if (seat === bidder) return "bidder";
+	return seat === partner ? "partner" : "";
 }

@@ -63,6 +63,21 @@ tbody tr:nth-child(odd) {
 	background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
+/* Dark text on these fills, so they stay readable in dark mode. */
+td.bidder,
+td.partner {
+	color: #111;
+	font-weight: 700;
+}
+
+td.bidder {
+	background: #8fd18a;
+}
+
+td.partner {
+	background: #f2dc6b;
+}
+
 form {
 	display: grid;
 	gap: 0.75rem;
