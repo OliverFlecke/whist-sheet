@@ -1,5 +1,9 @@
 # Whist sheet
 
+[![Build and deploy](https://github.com/OliverFlecke/whist-sheet/actions/workflows/main.yml/badge.svg)](https://github.com/OliverFlecke/whist-sheet/actions/workflows/main.yml)
+[![Preview](https://github.com/OliverFlecke/whist-sheet/actions/workflows/preview.yml/badge.svg)](https://github.com/OliverFlecke/whist-sheet/actions/workflows/preview.yml)
+[![Renovate](https://github.com/OliverFlecke/whist-sheet/actions/workflows/renovate.yaml/badge.svg)](https://github.com/OliverFlecke/whist-sheet/actions/workflows/renovate.yaml)
+
 Track family whist scores: enter four names, then add a round for each hand (bidder, optional partner, bid, tricks taken). Built with vinext (Next.js App Router on Vite) for Cloudflare Workers, same setup as `~/projects/whist`.
 
 ## Scoring (family rules)
