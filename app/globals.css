@@ -1,0 +1,71 @@
+:root {
+	color-scheme: light dark;
+	font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+	margin: 0;
+}
+
+.sheet {
+	max-width: 56rem;
+	margin: 0 auto;
+	padding: 1rem;
+}
+
+.sheet header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.sheet h1 {
+	font-size: 1.5rem;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 1.5rem;
+}
+
+th,
+td {
+	border: 1px solid currentColor;
+	padding: 0.4rem 0.6rem;
+	text-align: left;
+}
+
+td.num,
+tfoot td {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+tfoot th,
+tfoot td {
+	font-weight: 700;
+}
+
+form {
+	display: grid;
+	gap: 0.75rem;
+	max-width: 24rem;
+}
+
+label {
+	display: grid;
+	gap: 0.25rem;
+}
+
+input,
+select,
+button {
+	font: inherit;
+	padding: 0.4rem;
+}
+
+button {
+	justify-self: start;
+	padding: 0.4rem 1rem;
+}

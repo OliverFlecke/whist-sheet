@@ -1,0 +1,9 @@
+node_modules
+dist
+.env*
+.next
+next-env.d.ts
+.vinext/
+.cloudflare/
+.DS_Store
+tsconfig.tsbuildinfo
