@@ -37,14 +37,18 @@ td {
 }
 
 td.num,
-tfoot td {
+.total td {
 	text-align: right;
 	font-variant-numeric: tabular-nums;
 }
 
-tfoot th,
-tfoot td {
+.total th,
+.total td {
 	font-weight: 700;
+}
+
+tbody tr:nth-child(odd) {
+	background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
 form {

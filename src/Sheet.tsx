@@ -36,8 +36,19 @@ export function Sheet({ id }: { id: string }) {
 					<a href="/">New game</a>
 				</nav>
 			</header>
+			<RoundForm names={game.names} onAdd={addRound} />
 			<table>
 				<thead>
+					<tr className="total">
+						<th colSpan={3} scope="row">
+							Total
+						</th>
+						{SEATS.map((seat) => (
+							<td key={seat} className="num">
+								{totals[seat]}
+							</td>
+						))}
+					</tr>
 					<tr>
 						<th scope="col">#</th>
 						<th scope="col">Players</th>
@@ -50,10 +61,11 @@ export function Sheet({ id }: { id: string }) {
 					</tr>
 				</thead>
 				<tbody>
-					{game.rounds.map((round, i) => (
-						// biome-ignore lint/suspicious/noArrayIndexKey: rounds are append-only, never reordered
-						<tr key={i}>
-							<td>{i + 1}</td>
+					{[...game.rounds].reverse().map((round, i, all) => (
+						// Newest first. Round numbers count from the first round, so they stay fixed.
+						// biome-ignore lint/suspicious/noArrayIndexKey: rounds are append-only, so the number is stable
+						<tr key={all.length - i}>
+							<td>{all.length - i}</td>
 							<td>{players(game.names, round)}</td>
 							<td className="num">
 								{round.bid}/{round.tricks}
@@ -66,20 +78,7 @@ export function Sheet({ id }: { id: string }) {
 						</tr>
 					))}
 				</tbody>
-				<tfoot>
-					<tr>
-						<th colSpan={3} scope="row">
-							Total
-						</th>
-						{SEATS.map((seat) => (
-							<td key={seat} className="num">
-								{totals[seat]}
-							</td>
-						))}
-					</tr>
-				</tfoot>
 			</table>
-			<RoundForm names={game.names} onAdd={addRound} />
 		</main>
 	);
 }
