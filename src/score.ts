@@ -35,14 +35,20 @@ export function bidTricks(bid: string): number {
 	return Number(level);
 }
 
+// Misery bids: the bidder wants the fewest tricks, so made means at most this many.
+const MISERY_LIMIT: Record<string, number> = { sol: 1, nol: 0 };
+
 // Points for each seat in one round. The row always sums to zero: the winning side gains what the
 // losing side loses. A solo bidder's amount is SOLO_FACTOR times each defender's.
 export function scoreRound({ bidder, partner, bid, tricks }: Round): number[] {
 	const bidding = partner === null ? [bidder] : [bidder, partner];
-	const target = bidTricks(bid);
-	const made = tricks >= target;
-	const base = (target - 6) * 2;
-	const points = made ? base + tricks - target : base + target - tricks;
+	const misery = bid in MISERY_LIMIT;
+	const over = tricks - (misery ? MISERY_LIMIT[bid] : bidTricks(bid));
+	const made = misery ? over <= 0 : over >= 0;
+	// Made misery bids get no bonus for fewer tricks. Failed bids pay one point per trick off.
+	const extra = made ? (misery ? 0 : over) : misery ? over : -over;
+	const base = (bidTricks(bid) - 6) * 2;
+	const points = base + extra;
 	const sign = made ? 1 : -1; // the bidding side gains when made, and loses when failed
 	return [0, 1, 2, 3].map((seat) =>
 		bidding.includes(seat)

@@ -20,29 +20,36 @@ it("takes points from the bidding side and gives them to the defenders when fail
 });
 
 it("triples the solo bidder's amount when playing alone", () => {
-	// Sol with 8 tricks (1 short): p = 6 + 1 = 7. Defenders +7 each, solo -21.
-	expect(
-		scoreRound({ bidder: 1, partner: null, bid: "sol", tricks: 8 }),
-	).toEqual([7, -21, 7, 7]);
 	// Seat 0 bids 13 alone and takes 13: base 14. Solo +42, defenders -14 each.
 	expect(
 		scoreRound({ bidder: 0, partner: null, bid: "13", tricks: 13 }),
 	).toEqual([42, -14, -14, -14]);
+	// Solo sol made with 0 tricks: base 6. Solo +18, defenders -6 each.
+	expect(
+		scoreRound({ bidder: 1, partner: null, bid: "sol", tricks: 0 }),
+	).toEqual([-6, 18, -6, -6]);
 });
 
-it("scores sol as a 9 bid and nol as an 11 bid", () => {
-	// Sol needs 9: base 6, plus 1 overtrick.
-	expect(scoreRound({ bidder: 0, partner: 2, bid: "sol", tricks: 10 })).toEqual(
-		[7, -7, 7, -7],
-	);
-	// Nol needs 11: made exactly, base 10.
-	expect(scoreRound({ bidder: 2, partner: 0, bid: "nol", tricks: 11 })).toEqual(
-		[10, -10, 10, -10],
-	);
-	// Nol failed by one: base 10 plus 1 = 11.
-	expect(scoreRound({ bidder: 2, partner: 0, bid: "nol", tricks: 10 })).toEqual(
-		[-11, 11, -11, 11],
-	);
+it("makes sol with at most 1 trick and nol with none, for the base points", () => {
+	// Sol made with 1 trick: base 6, no bonus for fewer tricks.
+	expect(scoreRound({ bidder: 0, partner: 2, bid: "sol", tricks: 1 })).toEqual([
+		6, -6, 6, -6,
+	]);
+	// Nol made with 0 tricks: base 10.
+	expect(scoreRound({ bidder: 2, partner: 0, bid: "nol", tricks: 0 })).toEqual([
+		10, -10, 10, -10,
+	]);
+});
+
+it("fails sol and nol for each trick over the limit", () => {
+	// Sol with 3 tricks: 2 over, so 6 + 2 = 8. Bidders -8, defenders +8.
+	expect(scoreRound({ bidder: 0, partner: 2, bid: "sol", tricks: 3 })).toEqual([
+		-8, 8, -8, 8,
+	]);
+	// Nol with 1 trick: 1 over, so 10 + 1 = 11.
+	expect(scoreRound({ bidder: 2, partner: 0, bid: "nol", tricks: 1 })).toEqual([
+		-11, 11, -11, 11,
+	]);
 });
 
 it("scores half and strong bids the same as the plain level", () => {
