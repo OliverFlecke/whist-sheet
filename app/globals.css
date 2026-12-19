@@ -113,6 +113,14 @@ form.round button {
 	grid-column: 1 / -1;
 }
 
+/* White text on a fixed green, so it reads the same in light and dark mode. */
+form.round button {
+	background: #2e7d32;
+	color: #fff;
+	border: none;
+	border-radius: 0.5rem;
+}
+
 @media (max-width: 40rem) {
 	form.round button {
 		justify-self: stretch;
