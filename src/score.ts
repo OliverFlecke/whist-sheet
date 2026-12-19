@@ -73,3 +73,10 @@ export function parseRound(input: unknown): Round | null {
 		return null;
 	return { bidder, partner, bid, tricks } as Round;
 }
+
+export type GameSummary = {
+	id: string;
+	names: string[];
+	createdAt: string;
+	updatedAt: string;
+};

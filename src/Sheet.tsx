@@ -32,7 +32,8 @@ export function Sheet({ id }: { id: string }) {
 			<header>
 				<h1>Whist sheet</h1>
 				<nav>
-					<a href="/scorecard">Scorecard</a> · <a href="/">New game</a>
+					<a href="/scorecard">Scorecard</a> · <a href="/games">All games</a> ·{" "}
+					<a href="/">New game</a>
 				</nav>
 			</header>
 			<table>

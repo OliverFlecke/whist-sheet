@@ -29,6 +29,9 @@ export function Home() {
 	return (
 		<main className="sheet">
 			<h1>New whist game</h1>
+			<p>
+				<a href="/games">All games</a>
+			</p>
 			{last && (
 				<p>
 					<a href={`/g/${last}`}>Continue last game</a>

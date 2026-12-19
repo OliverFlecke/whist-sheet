@@ -14,6 +14,7 @@ export default defineConfig({
 		},
 		exports: {
 			GameSheet: exports.durableObject({ storage: "sqlite" }),
+			GameRegistry: exports.durableObject({ storage: "sqlite" }),
 		},
 		env: {
 			ASSETS: bindings.assets(),
