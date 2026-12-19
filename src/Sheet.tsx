@@ -148,7 +148,7 @@ function RoundForm({
 				</select>
 			</label>
 			<label>
-				Tricks taken by bidder's side
+				Tricks
 				<select
 					required
 					value={tricks}
