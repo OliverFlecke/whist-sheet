@@ -135,7 +135,7 @@ function RoundForm({
 			<label>
 				Partner
 				<select value={partner} onChange={(e) => setPartner(e.target.value)}>
-					<option value="">None (plays alone, points ×3)</option>
+					<option value="">None</option>
 					{SEATS.filter((seat) => seat !== bidder).map((seat) => (
 						<option key={seat} value={seat}>
 							{names[seat]}
