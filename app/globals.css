@@ -23,6 +23,18 @@ body {
 	font-size: 1.5rem;
 }
 
+.sheet header nav {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.sheet header nav a {
+	border: 1px solid currentColor;
+	border-radius: 0.5rem;
+	padding: 0.25rem 0.6rem;
+	text-decoration: none;
+}
+
 table {
 	width: 100%;
 	border-collapse: collapse;
@@ -78,6 +90,7 @@ button {
 form.round {
 	grid-template-columns: 1fr 1fr;
 	max-width: 40rem;
+	margin-bottom: 1.5rem;
 }
 
 form.round h2,

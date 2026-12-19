@@ -30,10 +30,11 @@ export function Sheet({ id }: { id: string }) {
 	return (
 		<main className="sheet">
 			<header>
-				<h1>Whist sheet</h1>
+				<h1>Whist</h1>
 				<nav>
-					<a href="/scorecard">Scorecard</a> · <a href="/games">All games</a> ·{" "}
-					<a href="/">New game</a>
+					<a href="/scorecard">rules</a>
+					<a href="/games">all</a>
+					<a href="/">new</a>
 				</nav>
 			</header>
 			<RoundForm names={game.names} onAdd={addRound} />
@@ -108,7 +109,6 @@ function RoundForm({
 
 	return (
 		<form onSubmit={submit} className="round">
-			<h2>Add round</h2>
 			<label>
 				Bidder
 				<select
