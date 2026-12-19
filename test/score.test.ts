@@ -24,16 +24,20 @@ it("triples the solo bidder's amount when playing alone", () => {
 	expect(
 		scoreRound({ bidder: 0, partner: null, bid: "13", tricks: 13 }),
 	).toEqual([42, -14, -14, -14]);
-	// Solo sol made with 0 tricks: base 6. Solo +18, defenders -6 each.
+	// Solo sol made with 0 tricks: base 6 + 1 bonus = 7. Solo +21, defenders -7 each.
 	expect(
 		scoreRound({ bidder: 1, partner: null, bid: "sol", tricks: 0 }),
-	).toEqual([-6, 18, -6, -6]);
+	).toEqual([-7, 21, -7, -7]);
 });
 
-it("makes sol with at most 1 trick and nol with none, for the base points", () => {
-	// Sol made with 1 trick: base 6, no bonus for fewer tricks.
+it("makes sol with at most 1 trick and nol with none, with a bonus under the limit", () => {
+	// Sol made with 1 trick: base 6, on the limit so no bonus.
 	expect(scoreRound({ bidder: 0, partner: 2, bid: "sol", tricks: 1 })).toEqual([
 		6, -6, 6, -6,
+	]);
+	// Sol made with 0 tricks: base 6 + 1 bonus = 7.
+	expect(scoreRound({ bidder: 0, partner: 2, bid: "sol", tricks: 0 })).toEqual([
+		7, -7, 7, -7,
 	]);
 	// Nol made with 0 tricks: base 10.
 	expect(scoreRound({ bidder: 2, partner: 0, bid: "nol", tricks: 0 })).toEqual([

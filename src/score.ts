@@ -45,8 +45,8 @@ export function scoreRound({ bidder, partner, bid, tricks }: Round): number[] {
 	const misery = bid in MISERY_LIMIT;
 	const over = tricks - (misery ? MISERY_LIMIT[bid] : bidTricks(bid));
 	const made = misery ? over <= 0 : over >= 0;
-	// Made misery bids get no bonus for fewer tricks. Failed bids pay one point per trick off.
-	const extra = made ? (misery ? 0 : over) : misery ? over : -over;
+	// One point per trick away from the limit, in the scoring direction: fewer tricks on a misery bid, more on a normal one.
+	const extra = Math.abs(over);
 	const base = (bidTricks(bid) - 6) * 2;
 	const points = base + extra;
 	const sign = made ? 1 : -1; // the bidding side gains when made, and loses when failed

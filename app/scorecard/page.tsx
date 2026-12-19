@@ -54,8 +54,9 @@ export default function ScorecardPage() {
 			<ul>
 				<li>
 					<strong>Made</strong>: the points are the base points, plus 1 for each
-					extra trick on a normal bid. Sol and nol get no extra for fewer
-					tricks. Each bidder gains that amount, and each other player loses it.
+					extra trick on a normal bid, or 1 for each trick under the limit on
+					sol and nol. Each bidder gains that amount, and each other player
+					loses it.
 				</li>
 				<li>
 					<strong>Failed</strong>: on a normal bid, the points are the base
@@ -84,8 +85,9 @@ export default function ScorecardPage() {
 				players gains 8. Ben loses 8 × 3 = 24.
 			</p>
 			<p>
-				Anna and Cara bid sol and take 0 tricks. Base points are 6, so Anna and
-				Cara gain 6 each. Ben and Dan lose 6 each.
+				Anna and Cara bid sol and take 0 tricks. Base points are 6, plus 1 for
+				the trick under the limit, so Anna and Cara gain 7 each. Ben and Dan
+				lose 7 each.
 			</p>
 		</main>
 	);
