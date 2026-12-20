@@ -19,7 +19,7 @@ export function Overview() {
 			<header>
 				<h1>All games</h1>
 				<nav>
-					<a href="/">New game</a>
+					<a href="/new">New game</a>
 				</nav>
 			</header>
 			{games === null ? (

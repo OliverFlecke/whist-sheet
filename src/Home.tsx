@@ -30,7 +30,7 @@ export function Home() {
 		<main className="sheet">
 			<h1>New whist game</h1>
 			<p>
-				<a href="/games">All games</a>
+				<a href="/">All games</a>
 			</p>
 			{last && (
 				<p>

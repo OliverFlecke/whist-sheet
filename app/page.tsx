@@ -1,5 +1,5 @@
-import { Home } from "../src/Home.js";
+import { Overview } from "../src/Overview.js";
 
-export default function Page() {
-	return <Home />;
+export default function GamesPage() {
+	return <Overview />;
 }

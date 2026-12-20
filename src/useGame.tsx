@@ -40,7 +40,7 @@ export function NotFound() {
 	return (
 		<main className="sheet">
 			<h1>Game not found</h1>
-			<a href="/">Start a new game</a>
+			<a href="/new">Start a new game</a>
 		</main>
 	);
 }

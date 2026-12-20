@@ -33,8 +33,8 @@ export function Sheet({ id }: { id: string }) {
 				<h1>Whist</h1>
 				<nav>
 					<a href="/scorecard">Rules</a>
-					<a href="/games">All</a>
-					<a href="/">New</a>
+					<a href="/">All</a>
+					<a href="/new">New</a>
 				</nav>
 			</header>
 			<RoundForm names={game.names} onAdd={addRound} />
