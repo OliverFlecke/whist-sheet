@@ -3,6 +3,6 @@ allowBuilds:
   workerd: true
 # Pinned below the minimumReleaseAge cutoff (versions published on 2026-12-18 or later are rejected).
 overrides:
-  srvx: 1.0.10
+  srvx: 1.0.11
   tinyexec: 1.5.1
   webpack-sources: 3.8.0
