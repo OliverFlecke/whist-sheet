@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  srvx: 1.0.10
+  srvx: 1.0.11
   tinyexec: 1.5.1
   webpack-sources: 3.8.0
 
@@ -1415,8 +1415,8 @@ packages:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
 
-  srvx@1.0.10:
-    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}
+  srvx@1.0.11:
+    resolution: {integrity: sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg==}
     engines: {node: '>=20.16.0'}
     hasBin: true
 
@@ -2198,7 +2198,7 @@ snapshots:
       obug: 3.0.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      srvx: 1.0.10
+      srvx: 1.0.11
       strip-literal: 4.0.0
       turbo-stream: 3.2.1
       vite: 8.4.4(@types/node@26.6.12)(terser@5.51.4)
@@ -2762,7 +2762,7 @@ snapshots:
 
   source-map@0.6.1: {}
 
-  srvx@1.0.10: {}
+  srvx@1.0.11: {}
 
   std-env@4.3.0: {}
 
