@@ -5,4 +5,4 @@ allowBuilds:
 overrides:
   srvx: 1.0.11
   tinyexec: 1.5.1
-  webpack-sources: 3.8.0
+  webpack-sources: 3.8.1
